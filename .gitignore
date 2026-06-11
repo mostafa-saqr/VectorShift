@@ -1,0 +1,23 @@
+# Dependencies
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
+
+# Build
+frontend/build/
+frontend/coverage/
+
+# Python
+backend/__pycache__/
+backend/.venv/
+backend/venv/
+*.pyc
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS / IDE
+.DS_Store
+*.log
