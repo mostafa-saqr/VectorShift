@@ -1,17 +1,26 @@
-// toolbar.js
-
 import { DraggableNode } from './draggableNode';
 
-export const PipelineToolbar = () => {
+const NODE_PALETTE = [
+  { type: 'customInput', label: 'Input', variant: 'input' },
+  { type: 'llm', label: 'LLM', variant: 'llm' },
+  { type: 'customOutput', label: 'Output', variant: 'output' },
+  { type: 'text', label: 'Text', variant: 'text' },
+  { type: 'filter', label: 'Filter', variant: 'filter' },
+  { type: 'condition', label: 'Condition', variant: 'condition' },
+  { type: 'merge', label: 'Merge', variant: 'merge' },
+  { type: 'api', label: 'API', variant: 'api' },
+  { type: 'note', label: 'Note', variant: 'note' },
+];
 
-    return (
-        <div style={{ padding: '10px' }}>
-            <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                <DraggableNode type='customInput' label='Input' />
-                <DraggableNode type='llm' label='LLM' />
-                <DraggableNode type='customOutput' label='Output' />
-                <DraggableNode type='text' label='Text' />
-            </div>
-        </div>
-    );
+export const PipelineToolbar = () => {
+  return (
+    <div className="toolbar">
+      <div className="toolbar-label">Nodes — drag to canvas</div>
+      <div className="toolbar-nodes">
+        {NODE_PALETTE.map(({ type, label, variant }) => (
+          <DraggableNode key={type} type={type} label={label} variant={variant} />
+        ))}
+      </div>
+    </div>
+  );
 };

@@ -4,7 +4,14 @@ import { SubmitButton } from './submit';
 
 function App() {
   return (
-    <div>
+    <div className="app">
+      <header className="app-header">
+        <div className="app-logo">
+          <div className="app-logo-icon">V</div>
+          VectorShift
+        </div>
+        <span className="app-tagline">Pipeline Builder</span>
+      </header>
       <PipelineToolbar />
       <PipelineUI />
       <SubmitButton />
